@@ -1,26 +1,271 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ───────────────────────────────────────────────
+   LeanON design system (Plus Jakarta Sans · Teal / Coral / Sand)
+   ─────────────────────────────────────────────── */
+@theme {
+  /* Teal */
+  --color-teal-50: #e8f8f6;
+  --color-teal-100: #c9efea;
+  --color-teal-200: #a8e3dc;
+  --color-teal-300: #6fd0c8;
+  --color-teal-400: #3bbab5;
+  --color-teal-500: #14a3a0;
+  --color-teal-600: #0d7c82;
+  --color-teal-700: #0b6b73;
+  --color-teal-800: #0b5560;
+  --color-teal-900: #0a3d44;
+  --color-teal-950: #072a30;
+
+  /* Coral */
+  --color-coral-50: #fff0eb;
+  --color-coral-100: #ffddd1;
+  --color-coral-200: #ffc0ab;
+  --color-coral-300: #ff9a6b;
+  --color-coral-400: #ff7a52;
+  --color-coral-500: #ff5a36;
+  --color-coral-600: #e4431f;
+  --color-coral-700: #bc3314;
+
+  /* Neutral */
+  --color-ink: #0b2e33;
+  --color-ink-70: #3f5a5e;
+  --color-ink-40: #697f82;
+  --color-sand: #fbf8f3;
+  --color-sand-dark: #f1ebdf;
+
+  /* Page-level shades */
+  --color-night: #0a2226;
+  --color-mist: #f7faf6;
+  --color-mint: #abdfd7;
+  --color-fog: #c4d7d5;
+  --color-paper: #f4f1e9;
+  --color-line: #dce5e0;
+
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Editorial sans-serif scale (no repetitive uppercase monospace) */
+@utility eyebrow-label {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@utility meta-label {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: 0em;
+}
+
+@utility display-72 {
+  font-weight: 800;
+  font-size: clamp(36px, 4.4vw, 60px);
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+@utility heading-48 {
+  font-weight: 700;
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+@utility heading-36 {
+  font-weight: 700;
+  font-size: clamp(24px, 2.3vw, 34px);
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+@utility heading-28 {
+  font-weight: 600;
+  font-size: clamp(20px, 1.85vw, 26px);
+  line-height: 1.26;
+  letter-spacing: -0.012em;
+}
+
+@utility title-20 {
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.35;
+  letter-spacing: -0.008em;
+}
+
+@utility body-18 {
+  font-size: 18px;
+  line-height: 1.62;
+}
+
+@utility body-16 {
+  font-size: 16px;
+  line-height: 1.62;
+}
+
+@utility body-14 {
+  font-size: 14px;
+  line-height: 1.58;
+}
+
+/* Tactile elevation utilities for interactive categories & cards */
+@utility card-lift {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+  &:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow:
+      0 20px 40px -22px rgba(11, 46, 51, 0.2),
+      0 6px 14px -8px rgba(11, 46, 51, 0.1);
   }
 }
 
+@utility card-lift-dark {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+  &:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow:
+      0 24px 48px -20px rgba(0, 0, 0, 0.52),
+      0 0 0 1px rgba(171, 223, 215, 0.22);
+  }
+}
+
+section[id],
+div[id],
+h1[id],
+h2[id],
+h3[id] {
+  scroll-margin-top: 128px;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-coral-500);
+  outline-offset: 3px;
+}
+
+/* ── Horizontal reference logo marquee ────────── */
+@keyframes logo-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: logo-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-viewport {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 7%,
+    black 93%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 7%,
+    black 93%,
+    transparent
+  );
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ── Scroll reveal ────────────────────────────── */
+[data-reveal] {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+
+.reveal-ready [data-reveal="left"]:not(.is-visible) {
+  transform: translate3d(-32px, 0, 0);
+}
+
+.reveal-ready [data-reveal="right"]:not(.is-visible) {
+  transform: translate3d(32px, 0, 0);
+}
+
+.reveal-ready [data-reveal="scale"]:not(.is-visible) {
+  transform: translate3d(0, 18px, 0) scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+
+  .marquee-viewport {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  [data-reveal] {
+    transition: none;
+  }
+
+  .card-lift:hover,
+  .card-lift-dark:hover {
+    transform: none;
+  }
+
+  .reveal-ready [data-reveal]:not(.is-visible) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
